@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createBucketClient } from '@cosmicjs/sdk'
 
-// Changed: extend the SDK config type, which does not declare previewToken
 type CosmicClientConfig = Parameters<typeof createBucketClient>[0] & {
   previewToken?: string
 }
@@ -16,7 +15,6 @@ export async function GET(request: NextRequest) {
     )
   }
 
-  // Changed: build the config in a typed variable before creating the client
   const clientConfig: CosmicClientConfig = {
     bucketSlug: process.env.COSMIC_BUCKET_SLUG as string,
     readKey: process.env.COSMIC_READ_KEY as string,

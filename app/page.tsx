@@ -6,7 +6,6 @@ import PostCard, { CategoryChips } from "@/components/PostCard";
 import PostImage from "@/components/PostImage";
 import Avatar from "@/components/Avatar";
 
-// Changed: Added home page metadata
 export const metadata: Metadata = {
   title: { absolute: SITE_NAME },
   description: SITE_DESCRIPTION,

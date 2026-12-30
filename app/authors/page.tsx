@@ -4,7 +4,6 @@ import { authorBio, getAuthors, getPosts } from "@/lib/cosmic";
 import { buildSocial, ogImageUrl } from "@/lib/seo";
 import Avatar from "@/components/Avatar";
 
-// Changed: Added description, Open Graph and Twitter card metadata
 const title = "Authors";
 const description = "Meet the authors behind the latest WordPress news and browse their posts on WordPress News.";
 

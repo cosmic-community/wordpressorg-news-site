@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { getCategories, getPosts } from "@/lib/cosmic";
 import { buildSocial, ogImageUrl } from "@/lib/seo";
 
-// Changed: Added description, Open Graph and Twitter card metadata
 const title = "Categories";
 const description = "Browse the latest WordPress news by category, from releases to community updates.";
 
