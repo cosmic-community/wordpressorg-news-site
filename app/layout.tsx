@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
-        <link rel="agent" href="/agent.txt" />
+        <link rel="agent" href="https://wordpressorg-news-site.cosmic.site/agent.txt" />
               <script defer src="https://insights.cosmicinsights.dev/script.js" data-project="6b353a67d415d7a7bfa06e0b"></script>
       </head>
       <body className="flex min-h-screen flex-col font-sans antialiased">

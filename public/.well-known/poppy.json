@@ -1,0 +1,23 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "WordPress.org News Migration Demo Concierge",
+    "domain": "wordpressorg-news-site.cosmic.site"
+  },
+  "agent": {
+    "protocols": [
+      {
+        "type": "conciergeprotocol.org/cap",
+        "endpoint": "https://dapi.cosmicjs.com/cap/v1/ck_d72f29e111edfb37a25b5f30aa16d8be",
+        "description": "Answers questions for WordPress.org News Migration Demo Concierge"
+      }
+    ]
+  },
+  "extensions": {
+    "conciergeprotocol.org/cap": [
+      {
+        "version": "1"
+      }
+    ]
+  }
+}
