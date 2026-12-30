@@ -2,6 +2,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { authorBio, getAuthor, getAuthors, getPosts } from "@/lib/cosmic";
+import { buildSocial, ogImageUrl, SITE_NAME, truncate } from "@/lib/seo";
 import Avatar from "@/components/Avatar";
 import PostCard from "@/components/PostCard";
 
@@ -10,10 +11,23 @@ export async function generateStaticParams() {
   return authors.map((a) => ({ slug: a.slug }));
 }
 
+// Changed: Added description, Open Graph and Twitter card metadata
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const a = await getAuthor(slug);
-  return { title: a ? a.title : "Author not found" };
+  if (!a) return { title: "Author not found" };
+
+  const description = truncate(authorBio(a)) || `Posts by ${a.title} on ${SITE_NAME}`;
+  return {
+    title: a.title,
+    description,
+    ...buildSocial({
+      title: a.title,
+      description,
+      path: `/authors/${a.slug}`,
+      imageUrl: ogImageUrl("author", a.slug),
+    }),
+  };
 }
 
 export default async function AuthorPage({ params }: { params: Promise<{ slug: string }> }) {

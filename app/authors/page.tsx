@@ -1,9 +1,23 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { authorBio, getAuthors, getPosts } from "@/lib/cosmic";
+import { buildSocial, ogImageUrl } from "@/lib/seo";
 import Avatar from "@/components/Avatar";
 
-export const metadata: Metadata = { title: "Authors" };
+// Changed: Added description, Open Graph and Twitter card metadata
+const title = "Authors";
+const description = "Meet the authors behind the latest WordPress news and browse their posts on WordPress News.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  ...buildSocial({
+    title,
+    description,
+    path: "/authors",
+    imageUrl: ogImageUrl("index", "authors"),
+  }),
+};
 
 export default async function AuthorsPage() {
   const [authors, posts] = await Promise.all([getAuthors(), getPosts()]);

@@ -11,6 +11,7 @@ import {
   imgUrl,
   postImage,
 } from "@/lib/cosmic";
+import { buildSocial, featuredOgImageUrl, ogImageUrl, SITE_NAME } from "@/lib/seo";
 import { CategoryChips } from "@/components/PostCard";
 import Avatar from "@/components/Avatar";
 import PostCard from "@/components/PostCard";
@@ -20,11 +21,31 @@ export async function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
 }
 
+// Changed: Added article Open Graph and Twitter card metadata
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return { title: "Post not found" };
-  return { title: post.title, description: excerptText(post, 160) };
+
+  const description = excerptText(post, 160) || `${post.title} on ${SITE_NAME}`;
+  const featured = postImage(post);
+  const authorName = post.metadata?.author?.title;
+
+  return {
+    title: post.title,
+    description,
+    ...buildSocial({
+      title: post.title,
+      description,
+      path: `/posts/${post.slug}`,
+      imageUrl: featured ? featuredOgImageUrl(featured) : ogImageUrl("post", post.slug),
+      imageAlt: post.title,
+      article: {
+        publishedTime: post.metadata?.published_at || undefined,
+        authors: authorName ? [authorName] : undefined,
+      },
+    }),
+  };
 }
 
 function prepareHtml(html: string): string {

@@ -1,8 +1,22 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { excerptText, formatDate, getPosts } from "@/lib/cosmic";
+import { buildSocial, HOME_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 import PostCard, { CategoryChips } from "@/components/PostCard";
 import PostImage from "@/components/PostImage";
 import Avatar from "@/components/Avatar";
+
+// Changed: Added home page metadata
+export const metadata: Metadata = {
+  title: { absolute: SITE_NAME },
+  description: SITE_DESCRIPTION,
+  ...buildSocial({
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    path: "/",
+    imageUrl: HOME_OG_IMAGE,
+  }),
+};
 
 export default async function HomePage() {
   const posts = await getPosts();

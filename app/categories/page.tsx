@@ -1,8 +1,22 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getCategories, getPosts } from "@/lib/cosmic";
+import { buildSocial, ogImageUrl } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Categories" };
+// Changed: Added description, Open Graph and Twitter card metadata
+const title = "Categories";
+const description = "Browse the latest WordPress news by category, from releases to community updates.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  ...buildSocial({
+    title,
+    description,
+    path: "/categories",
+    imageUrl: ogImageUrl("index", "categories"),
+  }),
+};
 
 export default async function CategoriesPage() {
   const [categories, posts] = await Promise.all([getCategories(), getPosts()]);

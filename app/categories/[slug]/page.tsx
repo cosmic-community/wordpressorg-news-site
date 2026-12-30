@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { categoryDescription, getCategories, getCategory, getPosts } from "@/lib/cosmic";
+import { buildSocial, ogImageUrl, SITE_NAME, truncate } from "@/lib/seo";
 import PostCard from "@/components/PostCard";
 
 export async function generateStaticParams() {
@@ -10,10 +11,23 @@ export async function generateStaticParams() {
   return categories.map((c) => ({ slug: c.slug }));
 }
 
+// Changed: Added description, Open Graph and Twitter card metadata
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const c = await getCategory(slug);
-  return { title: c ? c.title : "Category not found" };
+  if (!c) return { title: "Category not found" };
+
+  const description = truncate(categoryDescription(c)) || `Latest ${c.title} news from ${SITE_NAME}`;
+  return {
+    title: c.title,
+    description,
+    ...buildSocial({
+      title: c.title,
+      description,
+      path: `/categories/${c.slug}`,
+      imageUrl: ogImageUrl("category", c.slug),
+    }),
+  };
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
